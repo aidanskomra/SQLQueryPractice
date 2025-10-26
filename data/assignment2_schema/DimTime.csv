@@ -1,0 +1,11 @@
+TimeKey,TimeOfDay,Hour,Minute,TimeSlot,AM_PM
+1,09:30:00,9,30,Morning,AM
+2,14:45:00,14,45,Afternoon,PM
+3,19:15:00,19,15,Evening,PM
+4,11:00:00,11,0,Morning,AM
+5,16:30:00,16,30,Afternoon,PM
+6,08:15:00,8,15,Morning,AM
+7,13:20:00,13,20,Afternoon,PM
+8,18:45:00,18,45,Evening,PM
+9,10:30:00,10,30,Morning,AM
+10,15:10:00,15,10,Afternoon,PM

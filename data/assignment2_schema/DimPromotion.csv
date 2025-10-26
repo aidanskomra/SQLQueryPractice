@@ -1,0 +1,11 @@
+PromotionKey,PromotionID,PromotionName,PromotionType,DiscountPercent
+1,PROMO001,Back to School Sale,Seasonal,15.00
+2,PROMO002,Black Friday,Limited Time,25.00
+3,PROMO003,New Customer,Membership,10.00
+4,PROMO004,Clearance,Inventory,30.00
+5,PROMO005,Holiday Special,Seasonal,20.00
+6,PROMO006,Loyalty Reward,Membership,5.00
+7,PROMO007,Flash Sale,Limited Time,15.00
+8,PROMO008,Bulk Discount,Volume,10.00
+9,PROMO009,Seasonal Clearance,Seasonal,40.00
+10,PROMO010,Referral Bonus,Membership,15.00

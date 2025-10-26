@@ -1,0 +1,95 @@
+2025-10-26 13:12:25,815 - INFO - ============================================================
+2025-10-26 13:12:25,816 - INFO - DATA WAREHOUSE LAB - SQL QUERY EXECUTION
+2025-10-26 13:12:25,816 - INFO - ============================================================
+2025-10-26 13:12:25,816 - INFO - Execution started at: 2025-10-26 13:12:25
+2025-10-26 13:12:25,816 - INFO - SQL file: queries/assignment2_schema/test_profitability.sql
+2025-10-26 13:12:25,816 - INFO - Data folder: data/assignment2_schema/
+2025-10-26 13:12:25,816 - INFO - Log file: logs/profitability_test.txt
+2025-10-26 13:12:25,816 - INFO - ============================================================
+2025-10-26 13:12:25,826 - INFO - Found 7 CSV file(s) in 'data/assignment2_schema/'
+2025-10-26 13:12:25,858 - INFO - Executing SQL query...
+2025-10-26 13:12:25,858 - INFO - Query:
+-- Test 1: Basic table verification
+SELECT '=== TABLE VERIFICATION ===' as test;
+SELECT 'DimDate:' as table_name, COUNT(*) as row_count FROM DimDate
+UNION ALL SELECT 'DimCustomer:', COUNT(*) FROM DimCustomer
+UNION ALL SELECT 'DimProduct:', COUNT(*) FROM DimProduct
+UNION ALL SELECT 'FactProfitability:', COUNT(*) FROM FactProfitability;
+
+-- Test 2: Sample data preview
+SELECT '=== SAMPLE DATA ===' as test;
+SELECT * FROM FactProfitability LIMIT 5;
+
+-- Test 3: Basic profitability analysis
+SELECT '=== PROFITABILITY BY CHANNEL ===' as test;
+SELECT 
+    c.ChannelName,
+    COUNT(*) as total_transactions,
+    SUM(f.NetProfit) as total_profit,
+    ROUND(AVG(f.NetProfit), 2) as avg_profit_per_transaction
+FROM FactProfitability f
+JOIN DimChannel c ON f.ChannelKey = c.ChannelKey
+GROUP BY c.ChannelName
+ORDER BY total_profit DESC;
+
+-- Test 4: Product category performance
+SELECT '=== PRODUCT CATEGORY PERFORMANCE ===' as test;
+SELECT 
+    p.Category,
+    SUM(f.UnitsSold) as total_units,
+    SUM(f.GrossRevenue) as total_revenue,
+    SUM(f.NetProfit) as total_profit,
+    ROUND(SUM(f.NetProfit) / SUM(f.GrossRevenue) * 100, 2) as profit_margin_percent
+FROM FactProfitability f
+JOIN DimProduct p ON f.ProductKey = p.ProductKey
+GROUP BY p.Category
+ORDER BY total_profit DESC;
+
+-- Test 5: Customer segment analysis
+SELECT '=== CUSTOMER SEGMENT ANALYSIS ===' as test;
+SELECT 
+    c.CustomerSegment,
+    COUNT(DISTINCT f.CustomerKey) as unique_customers,
+    SUM(f.NetProfit) as total_profit,
+    ROUND(SUM(f.NetProfit) / COUNT(DISTINCT f.CustomerKey), 2) as profit_per_customer
+FROM FactProfitability f
+JOIN DimCustomer c ON f.CustomerKey = c.CustomerKey
+GROUP BY c.CustomerSegment
+ORDER BY total_profit DESC;
+
+-- Test 6: Promotion effectiveness
+SELECT '=== PROMOTION EFFECTIVENESS ===' as test;
+SELECT 
+    p.PromotionName,
+    p.DiscountPercent,
+    COUNT(*) as transactions_count,
+    SUM(f.NetProfit) as total_profit,
+    ROUND(AVG(f.NetProfit), 2) as avg_profit_per_transaction
+FROM FactProfitability f
+JOIN DimPromotion p ON f.PromotionKey = p.PromotionKey
+GROUP BY p.PromotionName, p.DiscountPercent
+ORDER BY total_profit DESC;
+
+2025-10-26 13:12:25,876 - INFO - 
+=== QUERY RESULTS PREVIEW (First 10 rows) ===
+2025-10-26 13:12:25,876 - INFO - Columns: 
+['PromotionName', 'DiscountPercent', 'transactions_count', 'total_profit', 'avg_profit_per_transaction']
+2025-10-26 13:12:25,876 - INFO - 
+2025-10-26 13:12:25,879 - INFO - 
+      PromotionName  DiscountPercent  transactions_count  total_profit  avg_profit_per_transaction
+Back to School Sale             15.0                   3         739.0                      246.33
+       New Customer             10.0                   2         258.0                      129.00
+       Black Friday             25.0                   2         255.5                      127.75
+      Bulk Discount             10.0                   1         250.0                      250.00
+          Clearance             30.0                   2         161.0                       80.50
+         Flash Sale             15.0                   1          93.5                       93.50
+ Seasonal Clearance             40.0                   1          62.0                       62.00
+    Holiday Special             20.0                   1          40.0                       40.00
+     Loyalty Reward              5.0                   1          34.5                       34.50
+     Referral Bonus             15.0                   1          22.5                       22.50
+2025-10-26 13:12:25,879 - INFO - ==================================================
+2025-10-26 13:12:25,882 - INFO - ============================================================
+2025-10-26 13:12:25,882 - INFO - EXECUTION COMPLETED SUCCESSFULLY
+2025-10-26 13:12:25,882 - INFO - Results saved to: outputs/assignment2_schema/test_profitability_output.csv
+2025-10-26 13:12:25,882 - INFO - Logs saved to: logs/profitability_test.txt
+2025-10-26 13:12:25,882 - INFO - ============================================================

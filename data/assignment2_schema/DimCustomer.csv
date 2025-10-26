@@ -1,0 +1,11 @@
+CustomerKey,CustomerID,CustomerSegment,Region,SignupDate
+1,CUST001,Premium,North America,2024-01-15
+2,CUST002,Standard,Europe,2024-02-20
+3,CUST003,Premium,Asia,2024-03-10
+4,CUST004,Standard,North America,2024-04-05
+5,CUST005,Premium,Europe,2024-05-12
+6,CUST006,Standard,Asia,2024-06-18
+7,CUST007,Premium,North America,2024-07-22
+8,CUST008,Standard,Europe,2024-08-30
+9,CUST009,Premium,Asia,2024-09-05
+10,CUST010,Standard,North America,2024-10-11

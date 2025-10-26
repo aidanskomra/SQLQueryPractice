@@ -1,0 +1,10 @@
+2025-10-26 12:50:36,259 - INFO - ============================================================
+2025-10-26 12:50:36,259 - INFO - DATA WAREHOUSE LAB - SQL QUERY EXECUTION
+2025-10-26 12:50:36,259 - INFO - ============================================================
+2025-10-26 12:50:36,260 - INFO - Execution started at: 2025-10-26 12:50:36
+2025-10-26 12:50:36,260 - INFO - SQL file: queries/assignment2_schema/create_tables.sql
+2025-10-26 12:50:36,260 - INFO - Data folder: data/assignment2_schema/
+2025-10-26 12:50:36,260 - INFO - Log file: logs/assignment2_results.txt
+2025-10-26 12:50:36,260 - INFO - ============================================================
+2025-10-26 12:50:36,271 - WARNING - No CSV files found in 'data/assignment2_schema/'
+2025-10-26 12:50:36,271 - ERROR - No tables were loaded successfully. Cannot proceed.

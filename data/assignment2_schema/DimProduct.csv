@@ -1,0 +1,11 @@
+ProductKey,ProductID,ProductName,Category,Brand,Supplier
+1,PROD001,Gaming Laptop,Electronics,Dell,Tech Supplier Inc
+2,PROD002,Wireless Mouse,Electronics,Logitech,Tech Supplier Inc
+3,PROD003,Office Chair,Furniture,Steelcase,Office Supplies Co
+4,PROD004,27-inch Monitor,Electronics,Samsung,Tech Supplier Inc
+5,PROD005,Mechanical Keyboard,Electronics,Logitech,Tech Supplier Inc
+6,PROD006,Desk Lamp,Furniture,IKEA,Office Supplies Co
+7,PROD007,Webcam,Electronics,Logitech,Tech Supplier Inc
+8,PROD008,Office Desk,Furniture,Steelcase,Office Supplies Co
+9,PROD009,Tablet,Electronics,Apple,Tech Supplier Inc
+10,PROD010,Headphones,Electronics,Sony,Tech Supplier Inc
